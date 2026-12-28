@@ -193,6 +193,31 @@ class ExcerptMarkerTest < Minitest::Test
   end
 end
 
+class WorkflowTest < Minitest::Test
+  def test_workflows_parse_as_yaml
+    files = Dir.glob(File.join(ROOT, ".github", "workflows", "*.yml"))
+    refute_empty files, "expected workflow files"
+    files.each do |path|
+      data = YAML.safe_load(read_file(path), permitted_classes: [Date, Time, DateTime], aliases: true)
+      assert_kind_of Hash, data, "workflow #{File.basename(path)} must parse to a mapping"
+    end
+  end
+end
+
+class AssetWeightTest < Minitest::Test
+  MAX_IMAGE_BYTES = 1_000_000
+
+  def test_images_are_not_huge
+    images = Dir.glob(File.join(ROOT, "assets", "images", "*"))
+    refute_empty images, "expected image assets"
+    images.each do |path|
+      size = File.size(path)
+      assert_operator size, :<=, MAX_IMAGE_BYTES,
+        "#{File.basename(path)} is #{size} bytes — resize/compress it"
+    end
+  end
+end
+
 class PostImagesTest < Minitest::Test
   IMG_RE = %r{!\[([^\]]*)\]\(([^)]+)\)}
 

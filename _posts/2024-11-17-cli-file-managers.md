@@ -35,7 +35,7 @@ unique advantages, such as:
 
 ## Yazi: Sleek and Modern with a Familiar Twist
 
-![Yazi file manager screenshot](/assets/images/2024-11-17_16-53-yazi.png){: loading="lazy" }
+![Yazi file manager screenshot](/assets/images/2024-11-17_16-53-yazi.png){: loading="lazy" width="1600" height="874" }
 
 **Yazi** is a relatively new CLI file manager that has quickly gained attention
 for its minimalistic yet powerful design. It combines traditional CLI speed with
@@ -70,7 +70,7 @@ through directories and preview files or pictures without opening them.
 
 ## Midnight Commander: A Timeless Workhorse
 
-![Midnight Commander screenshot](/assets/images/2024-11-17_16-54-mc.png){: loading="lazy" }
+![Midnight Commander screenshot](/assets/images/2024-11-17_16-54-mc.png){: loading="lazy" width="1600" height="877" }
 
 **Midnight Commander (MC)** has stood the test of time, remaining a favorite
 among CLI enthusiasts for decades. With its **dual-pane interface**, extensive
