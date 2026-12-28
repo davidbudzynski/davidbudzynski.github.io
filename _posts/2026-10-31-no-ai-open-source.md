@@ -220,7 +220,7 @@ package that needs contributors.
 [5]: https://ziglang.org/code-of-conduct/
 [6]: https://www.netbsd.org/developers/commit-guidelines.html
 [7]: https://wiki.gentoo.org/wiki/Project:Council/AI_policy
-[8]: https://www.qemu.org/docs/master/devel/code-provenance.html#use-of-ai-generated-content
+[8]: https://www.qemu.org/docs/master/devel/llm-usage.html#use-of-ai-generated-content
 [9]: https://github.com/Rdatatable/data.table/blob/master/.github/CONTRIBUTING.md#ai-policy
 [10]: https://github.com/immich-app/immich/blob/main/CONTRIBUTING.md
 [11]: https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/
