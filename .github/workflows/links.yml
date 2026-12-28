@@ -5,11 +5,15 @@ on:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   external-links:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.4"
@@ -20,7 +24,14 @@ jobs:
       # Unlike the PR check in test.yml, external URLs are checked here too.
       # This runs on a schedule, never on a PR, so a flaky third-party host
       # cannot block a pull request.
-      - run: gem install html-proofer --no-document
+      - run: gem install html-proofer -v 5.2.3 --no-document
       # 403 = a bot wall (Cloudflare, Stack Overflow); 415 = a WAF rejecting
-      # CI datacentre IPs; 429 = rate limiting. None means the link is dead.
-      - run: htmlproofer ./_site --allow-hash-href --ignore-status-codes 403,415,429
+      # CI datacentre IPs; 429 = rate limiting; 503/504 = temporarily
+      # unavailable upstream. None of these mean the link is dead, so keep
+      # them from paging us weekly. 4xx permanent failures (404, 410, broken
+      # anchors) still fail the job. Longer timeouts avoid CI network blips.
+      - run: >-
+          htmlproofer ./_site
+          --allow-hash-href
+          --ignore-status-codes 403,415,429,503,504
+          --typhoeus '{"connecttimeout":20,"timeout":60}'
