@@ -15,6 +15,7 @@ permissions:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Request a GitHub Pages build
         env:
